@@ -4,105 +4,101 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IR Smart Assistive System | Malware Mafia</title>
+<title>Malware Mafia | IR Assistive System</title>
 <style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #0b1120;
-  color: #e5e7eb;
-  line-height: 1.7;
-}
-header {
-  text-align: center;
-  padding: 75px 20px;
-  background: linear-gradient(135deg,#172554,#164e63);
-}
-h1 { color: #67e8f9; font-size: 38px; }
-header p { color: #dbeafe; }
-main { max-width: 950px; margin: auto; padding: 25px; }
-section {
-  background: #172033;
-  padding: 25px;
-  margin: 22px 0;
-  border-radius: 14px;
-  border: 1px solid #334155;
-}
-h2 { color: #67e8f9; }
-li { margin: 8px 0; }
-.tag {
-  display: inline-block;
-  background: #164e63;
-  padding: 7px 14px;
-  border-radius: 20px;
-  margin: 5px;
-}
-footer {
-  text-align: center;
-  padding: 25px;
-  color: #94a3b8;
-}
+*{box-sizing:border-box;scroll-behavior:smooth}
+body{margin:0;background:#080d19;color:#e2e8f0;font-family:Arial,sans-serif}
+nav{position:sticky;top:0;background:#111827;padding:18px;text-align:center;z-index:2}
+nav a{color:#67e8f9;text-decoration:none;margin:12px;font-size:14px}
+.hero{text-align:center;padding:100px 20px;background:linear-gradient(130deg,#172554,#164e63)}
+.hero h1{font-size:clamp(30px,5vw,52px);color:#67e8f9}
+.hero p{font-size:18px}
+.tag{display:inline-block;background:#164e63;padding:8px 15px;border-radius:20px;margin:5px}
+main{max-width:1000px;margin:auto;padding:25px}
+section{background:#131e31;padding:28px;margin:25px 0;border:1px solid #26364c;border-radius:15px}
+h2{color:#67e8f9}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
+.item{background:#1e293b;padding:20px;border-radius:12px}
+footer{text-align:center;padding:35px;color:#94a3b8}
+button{background:#0891b2;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer}
+a.button{display:inline-block;background:#0891b2;color:white;padding:12px 20px;border-radius:8px;text-decoration:none}
 </style>
 </head>
 <body>
 
-<header>
-  <h1>IR-Based Smart Assistive Control System</h1>
-  <p>Smart Technology for Easier Everyday Living</p>
-  <span class="tag">Malware Mafia</span>
-  <span class="tag">KPRIET Fusion Hackathon</span>
+<nav>
+<a href="#about">About</a>
+<a href="#problem">Problem</a>
+<a href="#solution">Solution</a>
+<a href="#technology">Technology</a>
+<a href="#team">Team</a>
+</nav>
+
+<header class="hero">
+<span class="tag">KPRIET FUSION HACKATHON 2026</span>
+<h1>IR-Based Smart Assistive Control System</h1>
+<p>Smart Technology. Simple Living.</p>
+<span class="tag">TEAM MALWARE MAFIA</span>
+<br><br>
+<a class="button" href="#about">Explore Project</a>
 </header>
 
 <main>
-<section>
-<h2>About the Project</h2>
-<p>An infrared-based assistive system designed to make compatible electrical appliances easier to operate, especially for elderly people.</p>
+<section id="about">
+<h2>01. About Our Project</h2>
+<p>An infrared-based assistive control system designed to make compatible electrical appliances easier to operate, especially for elderly people.</p>
+</section>
+
+<section id="problem">
+<h2>02. Problem Statement</h2>
+<p>Some elderly people experience difficulties operating electrical appliances because of limited mobility or difficulty reaching physical switches.</p>
+</section>
+
+<section id="solution">
+<h2>03. Proposed Solution</h2>
+<p>A simple control interface sends infrared commands through a microcontroller to compatible appliances.</p>
+<div class="grid">
+<div class="item">Easy Operation</div>
+<div class="item">IR Technology</div>
+<div class="item">Assistive Design</div>
+</div>
+</section>
+
+<section id="technology">
+<h2>04. Technologies Used</h2>
+<div class="grid">
+<div class="item"><h3>Arduino</h3><p>Main controller</p></div>
+<div class="item"><h3>IR Receiver</h3><p>Receives infrared signals</p></div>
+<div class="item"><h3>IR Transmitter</h3><p>Sends infrared commands</p></div>
+<div class="item"><h3>C++</h3><p>Programming language</p></div>
+</div>
+</section>
+
+<section id="team">
+<h2>05. Team Malware Mafia</h2>
+<p>KPRIET – Fusion Hackathon 2026</p>
+<p>Developing accessible technology for easier everyday living.</p>
 </section>
 
 <section>
-<h2>Problem Statement</h2>
-<p>Operating electrical appliances can be difficult for elderly people with limited mobility or difficulty reaching switches.</p>
-</section>
-
-<section>
-<h2>Our Solution</h2>
-<p>A simple IR-based control system that allows users to operate compatible appliances through accessible buttons.</p>
-</section>
-
-<section>
-<h2>Key Features</h2>
+<h2>06. Future Scope</h2>
 <ul>
-<li>Infrared-based control</li>
-<li>Simple button operation</li>
-<li>Arduino-based prototype</li>
-<li>Assistive technology</li>
-<li>Expandable to multiple appliances</li>
-</ul>
-</section>
-
-<section>
-<h2>Technologies Used</h2>
-<span class="tag">Arduino</span>
-<span class="tag">IR Sensor</span>
-<span class="tag">IR Transmitter</span>
-<span class="tag">C++</span>
-<span class="tag">Electronics</span>
-</section>
-
-<section>
-<h2>Future Scope</h2>
-<ul>
-<li>Voice-assisted operation</li>
+<li>Voice-assisted control</li>
 <li>Mobile application integration</li>
 <li>Multiple appliance support</li>
 <li>Improved accessibility</li>
 </ul>
 </section>
+
+<section>
+<h2>07. Project Repository</h2>
+<p>Explore our source code and documentation.</p>
+<a class="button" href="https://github.com/kingsly1586-design/-ir-smart-assistive-system">View GitHub Project</a>
+</section>
 </main>
 
 <footer>
-<p>Designed by Team Malware Mafia | KPRIET Fusion Hackathon 2026</p>
+<p>© 2026 Team Malware Mafia | KPRIET Fusion Hackathon</p>
 </footer>
 
 </body>
