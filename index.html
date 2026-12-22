@@ -31,6 +31,7 @@ a.button{display:inline-block;background:#0891b2;color:white;padding:12px 20px;b
 <a href="#problem">Problem</a>
 <a href="#solution">Solution</a>
 <a href="#technology">Technology</a>
+<a href="#demo">Live Demo</a>
 <a href="#team">Team</a>
 </nav>
 
@@ -48,6 +49,41 @@ a.button{display:inline-block;background:#0891b2;color:white;padding:12px 20px;b
 <h2>01. About Our Project</h2>
 <p>An infrared-based assistive control system designed to make compatible electrical appliances easier to operate, especially for elderly people.</p>
 </section>
+
+<section id="demo">
+<h2>Interactive Appliance Control Demo</h2>
+<p>Simulate the proposed IR appliance control system.</p>
+
+<div class="grid">
+  <div class="item">
+    <h3>Fan Control</h3>
+    <p id="fanStatus">Status: OFF</p>
+    <button onclick="toggleDevice('fan')">ON / OFF</button>
+  </div>
+
+  <div class="item">
+    <h3>Light Control</h3>
+    <p id="lightStatus">Status: OFF</p>
+    <button onclick="toggleDevice('light')">ON / OFF</button>
+  </div>
+</div>
+
+<p id="demoMessage">System ready.</p>
+</section>
+
+<script>
+const devices = { fan: false, light: false };
+
+function toggleDevice(device) {
+  devices[device] = !devices[device];
+
+  document.getElementById(device + "Status").textContent =
+    "Status: " + (devices[device] ? "ON" : "OFF");
+
+  document.getElementById("demoMessage").textContent =
+    device.toUpperCase() + " simulation updated.";
+}
+</script>
 
 <section id="problem">
 <h2>02. Problem Statement</h2>
