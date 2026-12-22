@@ -4,138 +4,642 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Malware Mafia | IR Assistive System</title>
+
+<meta name="description" content="Malware Mafia - IR-Based Smart Assistive Control System, KPRIET Fusion Hackathon 2026.">
+<meta name="theme-color" content="#080d19">
+
+<title>Malware Mafia | Smart IR Assistive System</title>
+
 <style>
-*{box-sizing:border-box;scroll-behavior:smooth}
-body{margin:0;background:#080d19;color:#e2e8f0;font-family:Arial,sans-serif}
-nav{position:sticky;top:0;background:#111827;padding:18px;text-align:center;z-index:2}
-nav a{color:#67e8f9;text-decoration:none;margin:12px;font-size:14px}
-.hero{text-align:center;padding:100px 20px;background:linear-gradient(130deg,#172554,#164e63)}
-.hero h1{font-size:clamp(30px,5vw,52px);color:#67e8f9}
-.hero p{font-size:18px}
-.tag{display:inline-block;background:#164e63;padding:8px 15px;border-radius:20px;margin:5px}
-main{max-width:1000px;margin:auto;padding:25px}
-section{background:#131e31;padding:28px;margin:25px 0;border:1px solid #26364c;border-radius:15px}
-h2{color:#67e8f9}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:15px}
-.item{background:#1e293b;padding:20px;border-radius:12px}
-footer{text-align:center;padding:35px;color:#94a3b8}
-button{background:#0891b2;color:white;border:0;padding:12px 20px;border-radius:8px;cursor:pointer}
-a.button{display:inline-block;background:#0891b2;color:white;padding:12px 20px;border-radius:8px;text-decoration:none}
+:root {
+  --bg: #080d19;
+  --panel: #111c30;
+  --panel2: #17243a;
+  --cyan: #22d3ee;
+  --blue: #3b82f6;
+  --text: #e5edf8;
+  --muted: #9aabc2;
+  --border: #263750;
+  --green: #4ade80;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.7;
+}
+
+a { color: inherit; text-decoration: none; }
+
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  padding: 17px 7%;
+  background: rgba(8,13,25,.96);
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: bold;
+  color: var(--cyan);
+}
+
+.navlinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+}
+
+.navlinks a {
+  font-size: 13px;
+  color: var(--muted);
+  transition: .3s;
+}
+
+.navlinks a:hover { color: var(--cyan); }
+
+.hero {
+  min-height: 590px;
+  padding: 100px 8%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 20%, #164e63 0%, transparent 55%),
+    linear-gradient(145deg,#080d19,#101d38);
+}
+
+.tag {
+  display: inline-block;
+  padding: 7px 15px;
+  border: 1px solid #155e75;
+  border-radius: 30px;
+  background: #083344;
+  color: var(--cyan);
+  font-size: 12px;
+  margin: 5px;
+}
+
+.hero h1 {
+  max-width: 900px;
+  margin: 25px 0;
+  font-size: clamp(35px,6vw,65px);
+  line-height: 1.15;
+  background: linear-gradient(90deg,#67e8f9,#60a5fa);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  color: var(--muted);
+  max-width: 650px;
+  font-size: 17px;
+}
+
+.actions {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 1px solid var(--cyan);
+  border-radius: 8px;
+  background: var(--cyan);
+  color: #07111e;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  background: #67e8f9;
+}
+
+.btn.secondary {
+  color: var(--cyan);
+  background: transparent;
+}
+
+main {
+  max-width: 1150px;
+  margin: auto;
+  padding: 35px 22px;
+}
+
+section {
+  padding: 55px 30px;
+  margin: 25px 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 17px;
+}
+
+.section-label {
+  color: var(--cyan);
+  font-size: 12px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+h2 {
+  font-size: clamp(25px,4vw,35px);
+  margin: 10px 0 20px;
+}
+
+.section-desc {
+  color: var(--muted);
+  max-width: 750px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
+  gap: 18px;
+  margin-top: 25px;
+}
+
+.card {
+  padding: 23px;
+  background: var(--panel2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: .3s;
+}
+
+.card:hover {
+  border-color: var(--cyan);
+  transform: translateY(-4px);
+}
+
+.card .symbol {
+  font-size: 29px;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  color: var(--cyan);
+  margin-bottom: 8px;
+}
+
+.card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.steps {
+  margin-top: 20px;
+  display: grid;
+  gap: 13px;
+}
+
+.step {
+  padding: 17px;
+  background: var(--panel2);
+  border-left: 3px solid var(--cyan);
+  border-radius: 8px;
+}
+
+.step strong { color: var(--cyan); }
+
+.demo {
+  background: linear-gradient(140deg,#101e35,#0d293a);
+}
+
+.demo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.online {
+  color: var(--green);
+  font-size: 13px;
+}
+
+.device {
+  padding: 24px;
+  border-radius: 13px;
+  background: #101a2c;
+  border: 1px solid var(--border);
+}
+
+.device h3 { margin-bottom: 10px; }
+
+.device-status {
+  display: inline-block;
+  padding: 5px 13px;
+  border-radius: 20px;
+  background: #334155;
+  color: white;
+  font-size: 12px;
+  margin: 10px 0;
+}
+
+.device-status.active {
+  background: #14532d;
+  color: #86efac;
+}
+
+.device button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.device button:focus-visible,
+.btn:focus-visible,
+a:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 4px;
+}
+
+#eventLog {
+  margin-top: 20px;
+  padding: 16px;
+  min-height: 65px;
+  background: #080d19;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.notice {
+  margin-top: 18px;
+  padding: 14px;
+  background: #422d12;
+  border: 1px solid #a16207;
+  color: #fde68a;
+  border-radius: 8px;
+  font-size: 13px;
+}
+
+.team-name {
+  color: var(--cyan);
+  font-size: 24px;
+  font-weight: bold;
+}
+
+footer {
+  border-top: 1px solid var(--border);
+  text-align: center;
+  padding: 35px 15px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+@media(max-width:650px) {
+  nav { justify-content: center; }
+  .navlinks { justify-content: center; gap: 12px; }
+  section { padding: 35px 19px; }
+  .hero { min-height: 480px; padding: 65px 20px; }
+}
 </style>
 </head>
+
 <body>
 
 <nav>
-<a href="#about">About</a>
-<a href="#problem">Problem</a>
-<a href="#solution">Solution</a>
-<a href="#technology">Technology</a>
-<a href="#demo">Live Demo</a>
-<a href="#team">Team</a>
+  <a href="#home" class="logo">MALWARE MAFIA</a>
+
+  <div class="navlinks">
+    <a href="#about">About</a>
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#technology">Technology</a>
+    <a href="#demo">Live Demo</a>
+    <a href="#team">Team</a>
+  </div>
 </nav>
 
-<header class="hero">
-<span class="tag">KPRIET FUSION HACKATHON 2026</span>
-<h1>IR-Based Smart Assistive Control System</h1>
-<p>Smart Technology. Simple Living.</p>
-<span class="tag">TEAM MALWARE MAFIA</span>
-<br><br>
-<a class="button" href="#about">Explore Project</a>
+<header class="hero" id="home">
+
+  <span class="tag">KPRIET FUSION HACKATHON 2026</span>
+
+  <h1>IR-Based Smart Assistive Control System</h1>
+
+  <p>
+    Making everyday electrical appliance operation
+    easier through accessible infrared technology.
+  </p>
+
+  <div class="actions">
+    <a href="#demo" class="btn">Explore Live Demo</a>
+
+    <a href="https://github.com/kingsly1586-design/-ir-smart-assistive-system"
+       class="btn secondary" target="_blank" rel="noopener noreferrer">
+       GitHub Repository
+    </a>
+  </div>
+
+  <div style="margin-top:35px">
+    <span class="tag">ARDUINO</span>
+    <span class="tag">INFRARED</span>
+    <span class="tag">ASSISTIVE TECHNOLOGY</span>
+  </div>
+
 </header>
 
 <main>
+
 <section id="about">
-<h2>01. About Our Project</h2>
-<p>An infrared-based assistive control system designed to make compatible electrical appliances easier to operate, especially for elderly people.</p>
+  <div class="section-label">01 / INTRODUCTION</div>
+  <h2>About Our Project</h2>
+
+  <p class="section-desc">
+    The IR-Based Smart Assistive Control System is an
+    electronics project designed to simplify the operation
+    of compatible electrical appliances, particularly for
+    elderly people and users who find conventional controls
+    difficult to access.
+  </p>
 </section>
-
-<section id="demo">
-<h2>Interactive Appliance Control Demo</h2>
-<p>Simulate the proposed IR appliance control system.</p>
-
-<div class="grid">
-  <div class="item">
-    <h3>Fan Control</h3>
-    <p id="fanStatus">Status: OFF</p>
-    <button onclick="toggleDevice('fan')">ON / OFF</button>
-  </div>
-
-  <div class="item">
-    <h3>Light Control</h3>
-    <p id="lightStatus">Status: OFF</p>
-    <button onclick="toggleDevice('light')">ON / OFF</button>
-  </div>
-</div>
-
-<p id="demoMessage">System ready.</p>
-</section>
-
-<script>
-const devices = { fan: false, light: false };
-
-function toggleDevice(device) {
-  devices[device] = !devices[device];
-
-  document.getElementById(device + "Status").textContent =
-    "Status: " + (devices[device] ? "ON" : "OFF");
-
-  document.getElementById("demoMessage").textContent =
-    device.toUpperCase() + " simulation updated.";
-}
-</script>
 
 <section id="problem">
-<h2>02. Problem Statement</h2>
-<p>Some elderly people experience difficulties operating electrical appliances because of limited mobility or difficulty reaching physical switches.</p>
+  <div class="section-label">02 / CHALLENGE</div>
+  <h2>Problem Statement</h2>
+
+  <p class="section-desc">
+    Operating electrical appliances can be challenging for
+    elderly people and individuals with limited mobility.
+    Physical switches may not always be convenient to reach.
+    Our project explores an accessible alternative using
+    infrared-based control.
+  </p>
 </section>
 
 <section id="solution">
-<h2>03. Proposed Solution</h2>
-<p>A simple control interface sends infrared commands through a microcontroller to compatible appliances.</p>
-<div class="grid">
-<div class="item">Easy Operation</div>
-<div class="item">IR Technology</div>
-<div class="item">Assistive Design</div>
-</div>
+  <div class="section-label">03 / INNOVATION</div>
+  <h2>Our Proposed Solution</h2>
+
+  <div class="grid">
+    <article class="card">
+      <div class="symbol">🎛️</div>
+      <h3>Simple Input</h3>
+      <p>Accessible controls for selecting appliance commands.</p>
+    </article>
+
+    <article class="card">
+      <div class="symbol">⚙️</div>
+      <h3>Smart Processing</h3>
+      <p>Microcontroller processes the selected operation.</p>
+    </article>
+
+    <article class="card">
+      <div class="symbol">📡</div>
+      <h3>IR Communication</h3>
+      <p>Infrared transmitter sends commands to compatible devices.</p>
+    </article>
+
+    <article class="card">
+      <div class="symbol">🏠</div>
+      <h3>Assistive Living</h3>
+      <p>Designed to make everyday appliance control more convenient.</p>
+    </article>
+  </div>
 </section>
 
 <section id="technology">
-<h2>04. Technologies Used</h2>
-<div class="grid">
-<div class="item"><h3>Arduino</h3><p>Main controller</p></div>
-<div class="item"><h3>IR Receiver</h3><p>Receives infrared signals</p></div>
-<div class="item"><h3>IR Transmitter</h3><p>Sends infrared commands</p></div>
-<div class="item"><h3>C++</h3><p>Programming language</p></div>
-</div>
+  <div class="section-label">04 / DEVELOPMENT</div>
+  <h2>Technologies & Components</h2>
+
+  <div class="grid">
+    <article class="card">
+      <div class="symbol">🔌</div>
+      <h3>Arduino Uno</h3>
+      <p>Main microcontroller for prototype processing.</p>
+    </article>
+
+    <article class="card">
+      <div class="symbol">📥</div>
+      <h3>IR Receiver</h3>
+      <p>Receives infrared remote-control signals.</p>
+    </article>
+
+    <article class="card">
+      <div class="symbol">📤</div>
+      <h3>IR Transmitter</h3>
+      <p>Transmits compatible infrared commands.</p>
+    </article>
+
+    <article class="card">
+      <div class="symbol">💻</div>
+      <h3>Arduino IDE</h3>
+      <p>Development and programming environment.</p>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="section-label">05 / METHODOLOGY</div>
+  <h2>How It Works</h2>
+
+  <div class="steps">
+    <div class="step"><strong>STEP 01</strong> — User selects a command.</div>
+    <div class="step"><strong>STEP 02</strong> — Arduino processes the input.</div>
+    <div class="step"><strong>STEP 03</strong> — IR transmitter sends the programmed signal.</div>
+    <div class="step"><strong>STEP 04</strong> — Compatible appliance receives the signal.</div>
+    <div class="step"><strong>STEP 05</strong> — Appliance responds to the command.</div>
+  </div>
+</section>
+
+<section class="demo" id="demo">
+
+  <div class="section-label">06 / INTERACTIVE EXPERIENCE</div>
+
+  <div class="demo-top">
+    <h2>Appliance Control Simulator</h2>
+    <span class="online">● SOFTWARE DEMO</span>
+  </div>
+
+  <p class="section-desc">
+    Explore how the proposed appliance interface behaves.
+    Select the buttons to change the simulated device states.
+  </p>
+
+  <div class="grid">
+
+    <article class="device">
+      <h3>🌀 Fan Controller</h3>
+      <p>Simulated fan state</p>
+
+      <span class="device-status" id="fanStatus">OFF</span>
+
+      <button class="btn" id="fanButton" onclick="toggleDevice('fan')">
+        Turn Fan ON
+      </button>
+    </article>
+
+    <article class="device">
+      <h3>💡 Light Controller</h3>
+      <p>Simulated light state</p>
+
+      <span class="device-status" id="lightStatus">OFF</span>
+
+      <button class="btn" id="lightButton" onclick="toggleDevice('light')">
+        Turn Light ON
+      </button>
+    </article>
+
+  </div>
+
+  <div id="eventLog" role="status" aria-live="polite">
+    System initialized. Waiting for user input...
+  </div>
+
+  <button class="btn secondary" onclick="resetDemo()" style="margin-top:18px">
+    Reset Simulator
+  </button>
+
+  <div class="notice">
+    Demonstration only: these controls update the website
+    simulation. They do not transmit IR signals or operate
+    physical appliances.
+  </div>
+
 </section>
 
 <section id="team">
-<h2>05. Team Malware Mafia</h2>
-<p>KPRIET – Fusion Hackathon 2026</p>
-<p>Developing accessible technology for easier everyday living.</p>
+  <div class="section-label">07 / OUR TEAM</div>
+  <h2>Meet The Team</h2>
+
+  <div class="team-name">MALWARE MAFIA</div>
+
+  <p class="section-desc">
+    KPR Institute of Engineering and Technology
+    <br>
+    KPRIET Fusion Hackathon 2026
+  </p>
+
+  <p style="margin-top:18px;color:var(--muted)">
+    Building accessible technology through creativity,
+    innovation and engineering.
+  </p>
 </section>
 
 <section>
-<h2>06. Future Scope</h2>
-<ul>
-<li>Voice-assisted control</li>
-<li>Mobile application integration</li>
-<li>Multiple appliance support</li>
-<li>Improved accessibility</li>
-</ul>
+  <div class="section-label">08 / FUTURE DEVELOPMENT</div>
+  <h2>Future Scope</h2>
+
+  <div class="grid">
+    <article class="card">
+      <h3>Voice Assistance</h3>
+      <p>Explore voice-based appliance commands.</p>
+    </article>
+
+    <article class="card">
+      <h3>Mobile Application</h3>
+      <p>Develop a mobile interface for convenient operation.</p>
+    </article>
+
+    <article class="card">
+      <h3>Multiple Devices</h3>
+      <p>Explore compatibility with more appliances.</p>
+    </article>
+  </div>
 </section>
 
 <section>
-<h2>07. Project Repository</h2>
-<p>Explore our source code and documentation.</p>
-<a class="button" href="https://github.com/kingsly1586-design/-ir-smart-assistive-system">View GitHub Project</a>
+  <div class="section-label">09 / SOURCE CODE</div>
+  <h2>Explore Our Project</h2>
+
+  <p class="section-desc">
+    Visit our GitHub repository for project documentation,
+    development updates and available source files.
+  </p>
+
+  <div class="actions">
+    <a class="btn"
+       href="https://github.com/kingsly1586-design/-ir-smart-assistive-system"
+       target="_blank" rel="noopener noreferrer">
+       View Repository
+    </a>
+  </div>
 </section>
+
 </main>
 
 <footer>
-<p>© 2026 Team Malware Mafia | KPRIET Fusion Hackathon</p>
+  <p class="team-name">MALWARE MAFIA</p>
+  <p>IR-Based Smart Assistive Control System</p>
+  <p>KPRIET Fusion Hackathon 2026</p>
+  <p style="margin-top:15px">© 2026 Team Malware Mafia</p>
 </footer>
+
+<script>
+const devices = {
+  fan: false,
+  light: false
+};
+
+function toggleDevice(device) {
+
+  devices[device] = !devices[device];
+
+  const state = devices[device] ? "ON" : "OFF";
+
+  document.getElementById(device + "Status").textContent = state;
+
+  document.getElementById(device + "Status")
+    .classList.toggle("active", devices[device]);
+
+  const name = device.charAt(0).toUpperCase() + device.slice(1);
+
+  document.getElementById(device + "Button").textContent =
+    "Turn " + name + " " + (devices[device] ? "OFF" : "ON");
+
+  document.getElementById("eventLog").textContent =
+    name + " simulation changed to " + state + ".";
+}
+
+function resetDemo() {
+
+  devices.fan = false;
+  devices.light = false;
+
+  ["fan", "light"].forEach(device => {
+
+    const name = device.charAt(0).toUpperCase() + device.slice(1);
+
+    document.getElementById(device + "Status").textContent = "OFF";
+
+    document.getElementById(device + "Status")
+      .classList.remove("active");
+
+    document.getElementById(device + "Button").textContent =
+      "Turn " + name + " ON";
+  });
+
+  document.getElementById("eventLog").textContent =
+    "Simulator reset. All simulated devices are OFF.";
+}
+</script>
 
 </body>
 </html>
