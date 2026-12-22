@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connect to Arduino | Malware Mafia</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #08111f;
+  color: white;
+}
+header {
+  background: #101e32;
+  padding: 22px 8%;
+  border-bottom: 1px solid #29435e;
+}
+a { color: #55d8ff; text-decoration: none; }
+main { max-width: 850px; margin: auto; padding: 35px 20px; }
+h1 { color: #55d8ff; }
+.card {
+  background: #12243a;
+  border: 1px solid #29435e;
+  padding: 25px;
+  margin-top: 22px;
+  border-radius: 14px;
+}
+button {
+  background: #19b9e8;
+  border: none;
+  padding: 13px 20px;
+  color: #06111e;
+  font-weight: bold;
+  border-radius: 8px;
+  cursor: pointer;
+  margin: 6px;
+}
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+#status { color: #a9c0d8; line-height: 1.6; }
+#output {
+  background: #07101c;
+  padding: 15px;
+  border-radius: 8px;
+  min-height: 75px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.note { color: #a9c0d8; line-height: 1.6; }
+</style>
+</head>
+<body>
+
+<header>
+  <a href="index.html">← Back to Home</a>
+  <h2>Malware Mafia</h2>
+</header>
+
+<main>
+  <h1>Connect to Arduino Uno</h1>
+  <p class="note">
+    Connect the Arduino to your computer using a USB cable.
+    Then request a serial connection from your browser.
+  </p>
+
+  <div class="card">
+    <h2>Arduino USB Connection</h2>
+    <p id="status">Status: Not connected</p>
+    <button id="connectBtn">Connect Arduino</button>
+    <button id="disconnectBtn" disabled>Disconnect</button>
+  </div>
+
+  <div class="card">
+    <h2>Serial Monitor</h2>
+    <p class="note">Messages received from the Arduino will appear below.</p>
+    <div id="output">Waiting for connection...</div>
+  </div>
+
+  <div class="card">
+    <h2>How it works</h2>
+    <p class="note">
+      1. Connect Arduino Uno by USB.<br>
+      2. Select the Arduino serial port.<br>
+      3. The browser receives serial messages from the Arduino.<br>
+      4. The Arduino processes signals from the IR receiver.
+    </p>
+  </div>
+
+  <div class="card">
+    <h2>Safety</h2>
+    <p class="note">
+      This page only establishes USB serial communication.
+      It does not itself control an appliance or transmit IR commands.
+      Test with a low-voltage indicator under supervision.
+    </p>
+  </div>
+</main>
+
+<script>
+let port = null;
+let reader = null;
+let keepReading = false;
+
+const statusText = document.getElementById("status");
+const output = document.getElementById("output");
+const connectBtn = document.getElementById("connectBtn");
+const disconnectBtn = document.getElementById("disconnectBtn");
+
+connectBtn.addEventListener("click", async () => {
+  if (!("serial" in navigator)) {
+    statusText.textContent =
+      "Web Serial is not supported. Try Chrome or Edge on a computer.";
+    return;
+  }
+
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({ baudRate: 9600 });
+
+    statusText.textContent = "Status: Arduino connected";
+    output.textContent = "Listening for Arduino messages...";
+    connectBtn.disabled = true;
+    disconnectBtn.disabled = false;
+
+    keepReading = true;
+    readSerial();
+  } catch (error) {
+    statusText.textContent = "Connection not completed: " + error.message;
+  }
+});
+
+async function readSerial() {
+  const decoder = new TextDecoder();
+
+  while (port && port.readable && keepReading) {
+    reader = port.readable.getReader();
+
+    try {
+      while (keepReading) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        if (value) {
+          output.textContent += decoder.decode(value);
+          output.scrollTop = output.scrollHeight;
+        }
+      }
+    } catch (error) {
+      output.textContent += "\nSerial error: " + error.message;
+    } finally {
+      reader.releaseLock();
+      reader = null;
+    }
+  }
+}
+
+disconnectBtn.addEventListener("click", async () => {
+  keepReading = false;
+  try {
+    if (reader) await reader.cancel();
+    if (port) await port.close();
+  } catch (error) {
+    console.log(error);
+  }
+
+  port = null;
+  statusText.textContent = "Status: Disconnected";
+  output.textContent = "Connection closed.";
+  connectBtn.disabled = false;
+  disconnectBtn.disabled = true;
+});
+</script>
+
+</body>
+</html>
